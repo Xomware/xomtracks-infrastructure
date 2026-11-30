@@ -21,7 +21,6 @@ locals {
   # config (table/index names, Cognito ids) goes in the environment block.
   lambda_variables = {
     APP_NAME               = var.app_name
-    DYNAMODB_KMS_ALIAS     = aws_kms_alias.dynamodb.name
     SHARES_TABLE_NAME      = aws_dynamodb_table.shares.id
     SHARES_DIRECTION_INDEX = "direction-messageDate-index"
     SHARES_SHARER_INDEX    = "sharerHandle-messageDate-index"
