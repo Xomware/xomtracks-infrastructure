@@ -30,8 +30,7 @@ resource "aws_dynamodb_table" "shares" {
   hash_key                    = "shareId"
 
   server_side_encryption {
-    enabled     = true
-    kms_key_arn = aws_kms_alias.dynamodb.target_key_arn
+    enabled = false
   }
 
   point_in_time_recovery {
@@ -111,8 +110,7 @@ resource "aws_dynamodb_table" "users" {
   hash_key                    = "email"
 
   server_side_encryption {
-    enabled     = true
-    kms_key_arn = aws_kms_alias.dynamodb.target_key_arn
+    enabled = false
   }
 
   point_in_time_recovery {
@@ -146,7 +144,7 @@ resource "aws_dynamodb_table" "users" {
 #
 # Name matches the `${var.app_name}*` ARN prefix the existing lambda_role
 # already grants DynamoDB read/write on (see iam_lambda.tf) -- so NO IAM change
-# is needed, same as xomtracks-users. Standard pattern: PAY_PER_REQUEST + KMS +
+# is needed, same as xomtracks-users. Standard pattern: PAY_PER_REQUEST +
 # PITR + standard_tags.
 ########################################
 resource "aws_dynamodb_table" "ratings" {
@@ -159,8 +157,7 @@ resource "aws_dynamodb_table" "ratings" {
   range_key                   = "raterEmail"
 
   server_side_encryption {
-    enabled     = true
-    kms_key_arn = aws_kms_alias.dynamodb.target_key_arn
+    enabled = false
   }
 
   point_in_time_recovery {
@@ -198,7 +195,7 @@ resource "aws_dynamodb_table" "ratings" {
 # Name matches the `${var.app_name}*` ARN prefix the existing lambda_role AND
 # cron_lambda_role already grant DynamoDB read/write on (see iam_lambda.tf) -- so
 # NO IAM change is needed, same as xomtracks-ratings/users. Standard pattern:
-# PAY_PER_REQUEST + KMS + PITR + standard_tags.
+# PAY_PER_REQUEST + PITR + standard_tags.
 ########################################
 resource "aws_dynamodb_table" "heard" {
   deletion_protection_enabled = true
@@ -210,8 +207,7 @@ resource "aws_dynamodb_table" "heard" {
   range_key                   = "raterEmail"
 
   server_side_encryption {
-    enabled     = true
-    kms_key_arn = aws_kms_alias.dynamodb.target_key_arn
+    enabled = false
   }
 
   point_in_time_recovery {
@@ -253,7 +249,7 @@ resource "aws_dynamodb_table" "heard" {
 # Name matches the `${var.app_name}*` ARN prefix the existing lambda_role already
 # grants DynamoDB read/write on (see iam_lambda.tf) -- so NO IAM change is needed
 # for table access, same as xomtracks-ratings/heard/users. Standard pattern:
-# PAY_PER_REQUEST + KMS + PITR + standard_tags.
+# PAY_PER_REQUEST + PITR + standard_tags.
 ########################################
 resource "aws_dynamodb_table" "link_requests" {
   deletion_protection_enabled = true
@@ -264,8 +260,7 @@ resource "aws_dynamodb_table" "link_requests" {
   hash_key                    = "requestId"
 
   server_side_encryption {
-    enabled     = true
-    kms_key_arn = aws_kms_alias.dynamodb.target_key_arn
+    enabled = false
   }
 
   point_in_time_recovery {
@@ -305,7 +300,7 @@ resource "aws_dynamodb_table" "link_requests" {
 # Name matches the `${var.app_name}*` ARN prefix the existing lambda_role already
 # grants DynamoDB read/write on (see iam_lambda.tf) -- so NO IAM change is needed,
 # same as xomtracks-ratings/heard/link-requests/users. Standard pattern:
-# PAY_PER_REQUEST + KMS + PITR + standard_tags. See xomtracks-backend/lambdas/
+# PAY_PER_REQUEST + PITR + standard_tags. See xomtracks-backend/lambdas/
 # common/ingest_tokens.py and docs/features/xomtracks-selfserve/PLAN.md Phase 3.
 ########################################
 resource "aws_dynamodb_table" "ingest_tokens" {
@@ -317,8 +312,7 @@ resource "aws_dynamodb_table" "ingest_tokens" {
   hash_key                    = "tokenHash"
 
   server_side_encryption {
-    enabled     = true
-    kms_key_arn = aws_kms_alias.dynamodb.target_key_arn
+    enabled = false
   }
 
   point_in_time_recovery {
@@ -350,8 +344,7 @@ resource "aws_dynamodb_table" "ingest_runs" {
   range_key                   = "runAt"
 
   server_side_encryption {
-    enabled     = true
-    kms_key_arn = aws_kms_alias.dynamodb.target_key_arn
+    enabled = false
   }
 
   point_in_time_recovery {
@@ -396,7 +389,7 @@ resource "aws_dynamodb_table" "ingest_runs" {
 #
 # Name matches the `${var.app_name}*` ARN prefix the existing lambda_role already
 # grants DynamoDB read/write on (see iam_lambda.tf) -- so NO IAM change is needed,
-# same as the other additive tables. Standard pattern: PAY_PER_REQUEST + KMS +
+# same as the other additive tables. Standard pattern: PAY_PER_REQUEST +
 # PITR + standard_tags, PLUS TTL. See docs/features/xomtracks-xomify-merge/PLAN.md
 # WS6.
 ########################################
@@ -409,8 +402,7 @@ resource "aws_dynamodb_table" "request_log" {
   hash_key                    = "id"
 
   server_side_encryption {
-    enabled     = true
-    kms_key_arn = aws_kms_alias.dynamodb.target_key_arn
+    enabled = false
   }
 
   point_in_time_recovery {
