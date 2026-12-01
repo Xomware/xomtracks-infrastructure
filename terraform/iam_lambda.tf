@@ -1,3 +1,10 @@
+locals {
+  xomify_spotify_param_arns = [
+    for name in ["CLIENT_ID", "CLIENT_SECRET"] :
+    "arn:aws:ssm:${var.aws_region}:${data.aws_caller_identity.web_app_account.account_id}:parameter/xomify/spotify/${name}"
+  ]
+}
+
 # ============================================
 # Shared assume role policy for Lambda
 # ============================================
@@ -73,6 +80,14 @@ data "aws_iam_policy_document" "lambda_role_policy" {
     resources = [
       "arn:aws:ssm:${var.aws_region}:${data.aws_caller_identity.web_app_account.account_id}:parameter/xomify/api/API_SECRET_KEY"
     ]
+  }
+
+  # xomify's Spotify app credentials, read directly so a rotation in xomify
+  # reaches xomtracks without an apply here (Xomware/xomtracks-backend#40).
+  statement {
+    effect    = "Allow"
+    actions   = ["ssm:GetParameter"]
+    resources = local.xomify_spotify_param_arns
   }
 
   # CloudWatch Logs
@@ -215,6 +230,12 @@ data "aws_iam_policy_document" "cron_lambda_role_policy" {
     resources = [
       "arn:aws:ssm:${var.aws_region}:${data.aws_caller_identity.web_app_account.account_id}:parameter/${var.app_name}/*"
     ]
+  }
+
+  statement {
+    effect    = "Allow"
+    actions   = ["ssm:GetParameter"]
+    resources = local.xomify_spotify_param_arns
   }
 
   # Scoped write access -- the two rolling-playlist-id parameters (persisted by
