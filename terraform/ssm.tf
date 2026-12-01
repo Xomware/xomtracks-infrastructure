@@ -98,7 +98,8 @@ resource "aws_ssm_parameter" "soundcloud_client_id" {
   type        = "SecureString"
   value       = data.aws_ssm_parameter.xomcloud_soundcloud_client_id.value
 
-  lifecycle { ignore_changes = [tags, tags_all] }
+  # Seed only: the xomtracks cron re-scrapes and writes this value when it goes stale.
+  lifecycle { ignore_changes = [value, tags, tags_all] }
 }
 
 # INGEST -- the scoped bearer key the local extractor sends to
